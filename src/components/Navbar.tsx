@@ -24,9 +24,9 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-card">
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        <Link to="/" className="font-display text-xl font-bold gradient-text shrink-0">Alpha Squad</Link>
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <Link to="/" className="font-display text-xl font-bold text-foreground tracking-tight shrink-0">Alpha Squad</Link>
 
         {/* Desktop */}
         <div className="hidden lg:flex items-center gap-1">
@@ -46,12 +46,12 @@ const Navbar = () => {
         <div className="hidden lg:flex items-center gap-3">
           {user ? (
             <>
-              <Link to="/notifications" className="relative text-muted-foreground hover:text-foreground">
+              <Link to="/notifications" className="relative text-muted-foreground hover:text-foreground transition-colors">
                 <Bell className="w-5 h-5" />
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center">3</span>
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-foreground text-background text-[10px] font-bold flex items-center justify-center">3</span>
               </Link>
               <Link to="/profile">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center text-primary-foreground font-display font-bold text-xs cursor-pointer">
+                <div className="w-8 h-8 rounded-full bg-foreground flex items-center justify-center text-background font-display font-bold text-xs cursor-pointer">
                   {initials}
                 </div>
               </Link>
@@ -76,7 +76,7 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden glass-card border-t border-border px-4 pb-4 max-h-[70vh] overflow-y-auto">
+        <div className="lg:hidden bg-background border-t border-border px-4 pb-4 max-h-[70vh] overflow-y-auto">
           <div className="grid grid-cols-2 gap-2 py-3">
             {navItems.map((item) => (
               <Link

@@ -122,6 +122,15 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes slideshow-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.animate-slideshow-progress {
+  animation: slideshow-progress 4s linear forwards;
+}
+
 html {
   scroll-behavior: smooth;
 }

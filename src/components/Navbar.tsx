@@ -5,17 +5,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 
 const navItems = [
-  { label: "Home", path: "/" },
-  { label: "Feed", path: "/feed" },
   { label: "Gallery", path: "/gallery" },
-  { label: "Timeline", path: "/timeline" },
-  { label: "Chat", path: "/chat" },
-  { label: "Groups", path: "/groups" },
-  { label: "Events", path: "/events" },
-  { label: "Yearbook", path: "/yearbook" },
-  { label: "Awards", path: "/awards" },
-  { label: "Vault", path: "/vault" },
-  { label: "Map", path: "/map" },
 ];
 
 const Navbar = () => {

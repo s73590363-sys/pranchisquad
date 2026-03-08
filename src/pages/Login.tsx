@@ -76,6 +76,10 @@ const Login = () => {
               </div>
             </div>
 
+            <div className="flex justify-end">
+              <Link to="/forgot-password" className="text-sm text-primary hover:underline font-body">Forgot password?</Link>
+            </div>
+
             <Button type="submit" disabled={loading} className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-display font-semibold py-5">
               {loading ? "Logging in..." : "Login"}
             </Button>

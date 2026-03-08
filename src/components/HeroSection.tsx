@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-1.jpg";
 import { Heart, Users, Camera, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const HeroSection = () => {
   return (
@@ -44,12 +45,16 @@ const HeroSection = () => {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center opacity-0 animate-fade-up" style={{ animationDelay: "0.8s" }}>
-          <Button size="lg" className="text-lg px-8 py-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-display font-semibold">
-            Join Alpha Squad
-          </Button>
-          <Button size="lg" variant="outline" className="text-lg px-8 py-6 rounded-xl border-border text-foreground hover:bg-secondary font-display font-semibold">
-            Login
-          </Button>
+          <Link to="/signup">
+            <Button size="lg" className="text-lg px-8 py-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-display font-semibold">
+              Join Alpha Squad
+            </Button>
+          </Link>
+          <Link to="/login">
+            <Button size="lg" variant="outline" className="text-lg px-8 py-6 rounded-xl border-border text-foreground hover:bg-secondary font-display font-semibold">
+              Login
+            </Button>
+          </Link>
         </div>
 
         {/* Stats */}

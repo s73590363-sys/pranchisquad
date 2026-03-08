@@ -14,6 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
+      gallery_folders: {
+        Row: {
+          cover_image_url: string | null
+          created_at: string
+          created_by: string
+          id: string
+          name: string
+        }
+        Insert: {
+          cover_image_url?: string | null
+          created_at?: string
+          created_by: string
+          id?: string
+          name: string
+        }
+        Update: {
+          cover_image_url?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
       post_comments: {
         Row: {
           content: string
@@ -79,10 +103,12 @@ export type Database = {
         Row: {
           caption: string
           created_at: string
+          folder_id: string | null
           id: string
           image_url: string | null
           likes_count: number
           location: string | null
+          media_type: string
           tags: string[] | null
           updated_at: string
           user_id: string
@@ -90,10 +116,12 @@ export type Database = {
         Insert: {
           caption?: string
           created_at?: string
+          folder_id?: string | null
           id?: string
           image_url?: string | null
           likes_count?: number
           location?: string | null
+          media_type?: string
           tags?: string[] | null
           updated_at?: string
           user_id: string
@@ -101,15 +129,25 @@ export type Database = {
         Update: {
           caption?: string
           created_at?: string
+          folder_id?: string | null
           id?: string
           image_url?: string | null
           likes_count?: number
           location?: string | null
+          media_type?: string
           tags?: string[] | null
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "posts_folder_id_fkey"
+            columns: ["folder_id"]
+            isOneToOne: false
+            referencedRelation: "gallery_folders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-1.jpg";
 import { Heart, Users, Camera, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const HeroSection = () => {
   return (

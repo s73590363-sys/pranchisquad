@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Bell } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Menu, X, Bell, LogOut } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 
 const navItems = [
   { label: "Home", path: "/" },
@@ -20,6 +21,17 @@ const navItems = [
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, signOut } = useAuth();
+
+  const initials = user?.user_metadata?.full_name
+    ? user.user_metadata.full_name.split(" ").map((n: string) => n[0]).join("").toUpperCase().slice(0, 2)
+    : "AS";
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate("/");
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass-card">
@@ -42,15 +54,28 @@ const Navbar = () => {
         </div>
 
         <div className="hidden lg:flex items-center gap-3">
-          <Link to="/notifications" className="relative text-muted-foreground hover:text-foreground">
-            <Bell className="w-5 h-5" />
-            <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center">3</span>
-          </Link>
-          <Link to="/profile">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center text-primary-foreground font-display font-bold text-xs cursor-pointer">
-              AR
-            </div>
-          </Link>
+          {user ? (
+            <>
+              <Link to="/notifications" className="relative text-muted-foreground hover:text-foreground">
+                <Bell className="w-5 h-5" />
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center">3</span>
+              </Link>
+              <Link to="/profile">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center text-primary-foreground font-display font-bold text-xs cursor-pointer">
+                  {initials}
+                </div>
+              </Link>
+              <button onClick={handleSignOut} className="text-muted-foreground hover:text-foreground">
+                <LogOut className="w-5 h-5" />
+              </button>
+            </>
+          ) : (
+            <Link to="/login">
+              <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 font-display">
+                Login
+              </Button>
+            </Link>
+          )}
         </div>
 
         {/* Mobile toggle */}
@@ -77,16 +102,24 @@ const Navbar = () => {
             ))}
           </div>
           <div className="flex gap-2 pt-2 border-t border-border">
-            <Link to="/notifications" onClick={() => setOpen(false)} className="flex-1">
-              <Button size="sm" variant="outline" className="w-full border-border text-foreground hover:bg-secondary font-body">
-                <Bell className="w-4 h-4 mr-1" /> Notifications
-              </Button>
-            </Link>
-            <Link to="/login" onClick={() => setOpen(false)} className="flex-1">
-              <Button size="sm" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-display">
-                Login
-              </Button>
-            </Link>
+            {user ? (
+              <>
+                <Link to="/notifications" onClick={() => setOpen(false)} className="flex-1">
+                  <Button size="sm" variant="outline" className="w-full border-border text-foreground hover:bg-secondary font-body">
+                    <Bell className="w-4 h-4 mr-1" /> Notifications
+                  </Button>
+                </Link>
+                <Button size="sm" variant="outline" onClick={() => { handleSignOut(); setOpen(false); }} className="flex-1 border-border text-foreground hover:bg-secondary font-body">
+                  <LogOut className="w-4 h-4 mr-1" /> Logout
+                </Button>
+              </>
+            ) : (
+              <Link to="/login" onClick={() => setOpen(false)} className="flex-1">
+                <Button size="sm" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-display">
+                  Login
+                </Button>
+              </Link>
+            )}
           </div>
         </div>
       )}

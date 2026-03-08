@@ -79,7 +79,7 @@ const Gallery = () => {
             <h1 className="font-display text-4xl font-bold text-foreground tracking-tight">Gallery</h1>
             <p className="text-muted-foreground font-body mt-2">All our memories, uploaded by the squad.</p>
           </div>
-          {user && (
+          {user?.email === "dineshkumar2729305@gmail.com" && (
             <div>
               <input
                 ref={fileInputRef}

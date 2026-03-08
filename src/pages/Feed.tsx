@@ -55,7 +55,7 @@ const Feed = () => {
       const { data: commentProfiles } = commentUserIds.length > 0
         ? await supabase.from("profiles").select("*").in("user_id", commentUserIds)
         : { data: [] };
-      const commentProfileMap = new Map(commentProfiles?.map((p) => [p.user_id, p]) || []);
+      const commentProfileMap = new Map((commentProfiles || []).map((p) => [p.user_id, p] as const));
 
       return postsData.map((post) => ({
         ...post,

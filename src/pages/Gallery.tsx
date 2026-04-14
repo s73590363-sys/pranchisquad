@@ -19,7 +19,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 
-const ADMIN_EMAIL = "dineshkumar2729305@gmail.com";
+const ADMIN_EMAIL = "s73590363@gmail.com";
 const SLIDESHOW_INTERVAL = 4000;
 
 const Gallery = () => {
